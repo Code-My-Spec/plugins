@@ -1,0 +1,24 @@
+#!/bin/sh
+# The `local` MCP server's headersHelper (.claude-plugin/plugin.json): binds
+# every call from this checkout to its own project.
+#
+# Takes the checkout's directory (Claude Code passes ${CLAUDE_PROJECT_DIR}),
+# reads project_id from <dir>/.code_my_spec/config.yml and prints
+# {"X-Project-ID": "<id>"}. With no config, or no project_id in it, prints {},
+# and the server falls back to the user's saved active project.
+#
+# Plain sh and sed: no dependencies, and it answers at once.
+
+config="${1:-}/.code_my_spec/config.yml"
+id=""
+
+if [ -n "${1:-}" ] && [ -f "$config" ]; then
+  # Only the characters an id has, so what is printed is always valid JSON.
+  id=$(sed -n "s/^project_id:[[:space:]]*[\"']\{0,1\}\([0-9A-Za-z-]*\).*/\1/p" "$config" | head -n 1)
+fi
+
+if [ -n "$id" ]; then
+  printf '{"X-Project-ID": "%s"}\n' "$id"
+else
+  printf '{}\n'
+fi

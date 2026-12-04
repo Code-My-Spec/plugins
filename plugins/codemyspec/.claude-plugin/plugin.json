@@ -3,7 +3,7 @@
     "name": "CodeMySpec",
     "url": "https://codemyspec.com"
   },
-  "description": "Specification-driven development for Phoenix applications — design architecture, write specs, generate tests, and implement with specialized AI agents",
+  "description": "A software engineering company for your AI agents to work at: a product manager, engineers, reviewers and QA that build your app one story at a time",
   "homepage": "https://codemyspec.com",
   "keywords": [
     "phoenix",
@@ -18,6 +18,7 @@
   "license": "MIT",
   "mcpServers": {
     "local": {
+      "headersHelper": "\"${CLAUDE_PLUGIN_ROOT}/bin/project-header\" \"${CLAUDE_PROJECT_DIR}\"",
       "type": "http",
       "url": "https://codemyspec.com/mcp/harness"
     }
@@ -25,5 +26,5 @@
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.2.0"
+  "version": "3.57.3"
 }

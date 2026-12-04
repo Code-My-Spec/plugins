@@ -50,6 +50,8 @@ echo
 ok "CodeMySpec plugin for Antigravity installed."
 echo
 echo "  Requires the loop:"
-echo "    brew install code-my-spec/tap/codemyspec && workflow init && brew services start codemyspec"
+echo "    brew install code-my-spec/tap/codemyspec"
+echo "    workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID"
+echo "    workflow sign-in && brew services start codemyspec"
 echo
 echo "  Restart Antigravity (or reload plugins) to pick it up."

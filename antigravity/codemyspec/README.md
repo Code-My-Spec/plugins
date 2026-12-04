@@ -25,8 +25,10 @@ Add the MCP server, sign in, then ask your agent for what you want built. The
 tools are what the server lists (`health`, `start_here`, `tool_docs`,
 `run_script`, `ask_manager`, and through `run_script` the project tools).
 `brew install code-my-spec/tap/codemyspec` installs the loop (`workflow`) and
-the optional local runner, then `workflow init` and
-`brew services start codemyspec`.
+the optional local runner. Then run
+`workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID`,
+`workflow sign-in` and `brew services start codemyspec`. Ask your agent to set
+up CodeMySpec and it gives you the init line with your project's id filled in.
 
 ## Port mapping (Claude Code → Antigravity)
 

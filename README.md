@@ -1,12 +1,12 @@
 # CodeMySpec — Claude Code Plugin Marketplace
 
-Specification-driven development plugins for Claude Code, powered by CodeMySpec.
+CodeMySpec is a software engineering company for your AI agents to work at.
 
-Today this marketplace ships one plugin — `codemyspec` — which turns user
-stories into working Phoenix code through a structured workflow: design
-architecture, write specifications, generate tests, then implement — all
-orchestrated by specialized AI agents that enforce clean architecture and
-maintain spec compliance.
+This marketplace ships one plugin, `codemyspec`. It connects your chat to
+a team that builds your app: a product manager interviews you, and
+engineers, reviewers and QA build, check and land one story at a time. The
+team runs in a loop on your machine, and the loop is open source:
+[Code-My-Spec/workflow](https://github.com/Code-My-Spec/workflow).
 
 ## Installation
 
@@ -18,12 +18,16 @@ The tools are what the server lists (`health`, `start_here`, `tool_docs`,
 
 ```
 brew install code-my-spec/tap/codemyspec
-workflow init
+workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID
+workflow sign-in
 brew services start codemyspec
 ```
 
-`brew install code-my-spec/tap/codemyspec` installs the loop (`workflow`)
-and the optional local runner.
+Run them in your project's folder. `workflow init` needs your project's id
+so the loop can reach your chat: once the plugin is installed, ask your
+agent to set up CodeMySpec and it gives you the line with the id filled
+in. Init writes its config once and will not overwrite it, so run it with
+the server and project the first time.
 
 ### 2. Install the plugin
 
@@ -72,27 +76,19 @@ from step 1 is required.
 
 ## Getting Started
 
-Open Claude Code in your Phoenix project directory, sign in to the
-`codemyspec` MCP server (https://codemyspec.com/mcp/harness) with `/mcp`,
-then ask your agent for what you want built.
+Open Claude Code in your project's folder, sign in to the `codemyspec`
+MCP server (https://codemyspec.com/mcp/harness) with `/mcp`, then ask your
+agent for what you want built.
 
-### Project Structure
-
-CodeMySpec creates and manages these directories in your Phoenix project:
-
-```
-.code_my_spec/
-├── rules/              # Design and test rules by component type
-├── architecture/       # Technology decisions
-├── knowledge/          # Project-specific research
-└── issues/             # Known bugs and technical debt
-```
+The team writes what you agree on into your repository, under
+`.code_my_spec/`: the personas, the journeys and the stories. The docs are
+at [codemyspec.com/documentation](https://codemyspec.com/documentation).
 
 ## Requirements
 
 - macOS (Apple Silicon)
-- Claude Code CLI
-- Elixir 1.18+, Phoenix 1.8+, PostgreSQL
+- Claude Code CLI, installed and signed in
+- A Phoenix or Ash project: Elixir 1.18+, Phoenix 1.8+, PostgreSQL
 - A CodeMySpec account (sign in through the MCP server)
 
 ## License
