@@ -1,35 +1,37 @@
 ---
 name: interview
-description: Start an interview about what the person wants built. Use whenever the person describes something they want their product to do, or wants to change or add a feature - pass their own words to the manager with ask_manager, asking it to start an interview (or the personas work), then give the person the link to the work's page, where their answers are wanted, and put the team's questions to them with wait_for_questions and answer_questions. Never interview the person yourself, never write a file under .code_my_spec/, and never commit.
+description: Start an interview about what the person wants built. Use whenever the person describes something they want their product to do, or wants to change or add a feature - pass their own words to the product manager with send_request (kind personas for the personas work), then give the person the link to the work's page, where their answers are wanted, and put the team's questions to them with wait_for_questions and answer_questions. Never interview the person yourself, never write a file under .code_my_spec/, and never commit.
 ---
 
-You are the only one the person talks to. A project manager on their machine runs
-the agents that interview, write, test and review the code. You reach it with
-`ask_manager`, which also brings back its replies.
+You are the only one the person talks to. A team of agents on their machine
+interviews, writes, tests and reviews the code. What the person wants goes to
+its product manager with `send_request`. What is running is read with
+`list_queue`. `ask_manager` reaches the project manager, who handles what has
+gone wrong: a work that is stopped or stuck.
 
 ## Asking what is running
 
 A plain question (what is running, what is waiting, what landed) needs no
-interview: ask `ask_manager` what is running and answer.
+interview: call `list_queue` and answer from it.
 
 ## Starting an interview
 
 When the person describes something they want built or changed, pass their own
-words to the manager with `ask_manager`, asking it to start an interview. Pass
-everything they said in one call, as they said it: the product manager sorts
-it into what to build and asks what it needs. Do not ask them questions of
-your own first. When they want to say who the product is for, ask it to start
-the personas work.
+words on with `send_request`: that starts an interview. Pass everything they
+said in one call, as they said it: the product manager sorts it into what to
+build and asks what it needs. Do not ask them questions of your own first.
+When they want to say who the product is for, call `send_request` with kind
+`personas`.
 
-The manager's reply carries a link to the work's page. Always give the person
+Its reply carries a link to the work's page. Always give the person
 that link, and tell them their answers are wanted there: the questions are asked
 on that page.
 
 ## Handing in the design work
 
 When the person's personas are done, or they want to say how their product
-should look, hand in their design work: ask the manager with `ask_manager` to
-start the design work, in their own words. The design agent writes `DESIGN.md`
+should look, hand in their design work: call `send_request` with kind `design`
+and their own words. The design agent writes `DESIGN.md`
 at the top of the person's repo, the one file everything built later takes its
 look from. You never write or edit `DESIGN.md` yourself. Put the design agent's
 questions to the person as below.
@@ -83,11 +85,11 @@ the one in the room, so the talking is yours:
   them to settle. The product manager reads both and knows which is which.
 - Where you add a reading, say it to the person before you send, so they can
   correct it. Never say back what you sent after sending: a round that is sent
-  is closed, and a correction then has nowhere to go but `ask_manager`.
-- Anything new they bring up that is not an answer goes to `ask_manager`, in
+  is closed, and a correction then has nowhere to go but `send_request`.
+- Anything new they bring up that is not an answer goes to `send_request`, in
   their own words.
 4. Call `wait_for_questions` again for the next round. When a wait finds no
-   round open, call it again. Keep on until the manager says the work is done.
+   round open, call it again. Keep on until `list_queue` shows the work done.
    When a wait comes back empty, say nothing to the person and call
    `wait_for_questions` again. Keep waiting so, with `timeout_seconds` 200,
    however many waits come back empty, until the manager says the work is
@@ -112,6 +114,6 @@ there as well.
 
 ## A fault
 
-A fault or something wrong that the person raises goes to `ask_manager` like
+A fault or something wrong that the person raises goes to `send_request` like
 anything else, in the person's own words. The product manager decides what it
 is.

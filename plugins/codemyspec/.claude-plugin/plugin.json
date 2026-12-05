@@ -18,7 +18,7 @@
   "license": "MIT",
   "mcpServers": {
     "local": {
-      "headersHelper": "\"${CLAUDE_PLUGIN_ROOT}/bin/project-header\" \"${CLAUDE_PROJECT_DIR}\"",
+      "headersHelper": "sh \"${CLAUDE_PLUGIN_ROOT}/bin/project-header\" \"${CLAUDE_PROJECT_DIR}\"",
       "type": "http",
       "url": "https://codemyspec.com/mcp/harness"
     }
@@ -26,5 +26,5 @@
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.57.3"
+  "version": "3.64.28"
 }
