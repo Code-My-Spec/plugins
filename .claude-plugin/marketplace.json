@@ -18,7 +18,7 @@
       "description": "A software engineering company for your AI agents to work at: a product manager, engineers, reviewers and QA that build your app one story at a time",
       "name": "codemyspec",
       "source": "./plugins/codemyspec",
-      "version": "3.64.28"
+      "version": "3.83.3"
     }
   ]
 }

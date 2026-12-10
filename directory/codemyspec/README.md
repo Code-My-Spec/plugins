@@ -81,8 +81,9 @@ reading the exit code. Docs: [codemyspec.com/documentation](https://codemyspec.c
 
 ## Managing & updating the loop
 
-`brew services restart codemyspec` to restart; `brew upgrade codemyspec` to update. Logs
-at `/opt/homebrew/var/log/codemyspec.log`.
+`brew services restart codemyspec` to restart; `brew update && brew upgrade codemyspec` to
+update (`brew update` fetches the tap first, or `brew upgrade` will not see the new
+release). Logs at `/opt/homebrew/var/log/codemyspec.log`.
 
 ## License
 
