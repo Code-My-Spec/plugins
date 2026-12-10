@@ -1,21 +1,18 @@
 ---
 name: setup
-description: Set up CodeMySpec on this machine - install the loop and the full CodeMySpec plugin. Use when the user wants to start using CodeMySpec, or when CodeMySpec tools say no loop is connected.
+description: Explain what CodeMySpec needs before it can build, and where its setup guide is. Use when the user wants to start using CodeMySpec, or when CodeMySpec tools say no loop is connected.
 ---
 
-This listing carries CodeMySpec's MCP tools only. The development loop needs the
-loop on this machine and the full plugin from CodeMySpec's own marketplace. Walk
-the user through it; they run each command themselves.
+This plugin connects the chat to the person's CodeMySpec project. It installs
+nothing and runs nothing on their machine.
 
-1. Install the loop: `brew install code-my-spec/tap/codemyspec` installs the
-   loop (`workflow`) and the optional local runner. Then call `health`: when no
-   loop is connected it gives the `workflow init` line with this project's
-   server and id filled in. They run that line, then `workflow sign-in`, then
-   `brew services start codemyspec`. A plain `workflow init` names no server,
-   so the loop never reaches the chat, and init will not overwrite its config.
-2. Add CodeMySpec's marketplace and install the full plugin, in Claude Code:
-   `/plugin marketplace add Code-My-Spec/plugins`, then
-   `/plugin install codemyspec@codemyspec`.
-3. If this `codemyspec` plugin came from Anthropic's plugin Directory, uninstall
-   that copy so the two don't both load.
-4. Restart Claude Code in the project folder and sign in when prompted.
+Building needs one more thing: the CodeMySpec loop, a program the person installs
+and runs themselves. Until it is running, you can still do the planning work with
+them: who the product is for, how it should look, and what they want built.
+
+1. Call `health`. It says whether a loop is connected for this project.
+2. If none is, tell the person plainly that nothing is built until they set the
+   loop up, and point them to the setup guide at
+   https://codemyspec.com/documentation. They follow it themselves; do not run
+   install commands for them.
+3. Once `health` says a loop is connected, carry on with what they asked for.

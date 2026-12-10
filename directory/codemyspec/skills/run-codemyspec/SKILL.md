@@ -1,31 +1,24 @@
 ---
 name: run-codemyspec
-description: Help the person choose how to run CodeMySpec and get it set up, and explain what the CodeMySpec server adds. Use when the person asks how to start, install or run CodeMySpec, or asks about deploying, hosting or operating what they built.
+description: Explain how CodeMySpec runs and what each part does. Use when the person asks how to start or run CodeMySpec, or asks about deploying, hosting or operating what they built.
 ---
 
-## Help them get set up
+## Say how it runs
 
-Ask how they want to run it, then walk them through it one command at a time:
+- **This plugin** connects the chat to the person's CodeMySpec project. With it
+  alone they can plan: who the product is for, how it looks, what to build.
+- **The loop** is a program on the person's own machine that runs the agents
+  that write and test the code, on their own model subscription. When the
+  machine is off or asleep, nothing is built and the project manager cannot be
+  reached. The person installs it themselves from the guide at
+  https://codemyspec.com/documentation (the `setup` skill says when it is needed).
+- **Hosting** is optional and separate: deploys, environments and work that
+  continues while their machine is off. It is described at
+  https://codemyspec.com/pricing.
 
-- **On their own machine:** install the harness and the plugin (the `setup`
-  skill has the commands).
-- **In a Claude Code cloud session:** the same plugin, no local install.
+## Keep to what is true of their project
 
-Before they choose, tell them plainly: the agents that build their product run on
-their machine. When the machine is off or asleep, nothing is built and you
-cannot reach the project manager. Nothing else is running behind you.
-
-## Say what the server is for
-
-Building runs on the person's machine with their own model subscription.
-Two things need the CodeMySpec server:
-
-- **Work that continues while their machine is off.**
-- **Deploying and operating what they built:** releases, environments,
-  monitoring and recovery. This is done on the server only.
-
-The server is the person's own server on Hetzner. It costs 100 dollars a month,
-on top of their own model subscription. When the person reaches for either
-thing, say so plainly, say what the server would do for them, and offer to set
-it up. Do not push it before they need it, and never claim a feature you have not
-seen in the project.
+Call `health` to see whether a loop is connected before saying anything is
+running. Answer what the person asked. Do not bring up hosting unless they ask
+about deploying, hosting or operating what they built, and never claim a
+feature you have not seen in the project.

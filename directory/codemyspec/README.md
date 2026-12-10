@@ -1,90 +1,68 @@
 # CodeMySpec
 
-**A software engineering company for your AI agents to work at.**
+CodeMySpec is a software build team for one person: a product manager,
+engineers, reviewers and QA that build your app one story at a time. This plugin
+is how you talk to that team from Claude.
 
-A product manager interviews you about what you want. Engineers, reviewers and QA build it,
-check it and land it, one story at a time. The team runs in a loop on your machine and
-drives the Claude Code you already have. **Free forever.**
+## What this plugin contains
 
-- **Your model.** It drives the Claude Code you already run. Bring your own keys. We never proxy, meter, or mark up your requests.
-- **Your code.** A standard app in your own git repository. It compiles, tests, and ships without us.
-- **Your say.** You answer the team's questions at the start and approve what it built at the end.
-- **Open source.** The loop is [Code-My-Spec/workflow](https://github.com/Code-My-Spec/workflow), Apache-2.0.
+- Four skills, which are plain instructions for Claude: `interview`,
+  `project-status`, `run-codemyspec` and `setup`.
+- One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
-Full story → **[codemyspec.com/developers](https://codemyspec.com/developers)**
+It has no scripts, no hooks and no programs. It installs nothing and runs nothing
+on your computer, and it reads no files from it.
 
----
+## What the tools do
 
-## Install
+Every tool is a call to the CodeMySpec server, for your own project.
 
-Add the MCP server, sign in, then ask your agent for what you want built.
+Read only:
 
-### 1 · Install the loop
+- `start_here`: explains what this connection is and who does the work.
+- `health`: says whether a loop is connected for your project.
+- `list_queue`: lists your project's work that is running, waiting, done or stopped.
+- `list_questions` and `wait_for_questions`: read the questions your team has for you.
+- `tool_docs`: describes the project tools that `run_script` can call.
 
-```sh
-brew install code-my-spec/tap/codemyspec
-workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID
-workflow sign-in
-brew services start codemyspec
-```
+These send or change something in your project:
 
-Run them in your project's folder. `workflow init` needs your project's id so the loop can
-reach your chat: once the plugin is installed, ask your agent to set up CodeMySpec and it
-gives you the line with the id filled in. Init writes its config once and will not
-overwrite it, so run it with the server and project the first time.
+- `send_request`: sends what you asked for, in your own words, to your project's
+  product manager. It starts work.
+- `answer_questions`: sends your answers to the team's questions.
+- `ask_manager`: sends a question to your project's manager about work that is
+  stopped or stuck, and returns the reply.
+- `run_script`: runs a short script on the CodeMySpec server that calls your
+  project's own CodeMySpec tools, such as listing your projects, choosing one, or
+  reading and filing issues. Some of those tools create or change records in
+  your project. The script runs on the server, limited to those tools: it cannot
+  run anything on your computer.
 
-### 2 · Install the plugin
+## What is sent
 
-In Claude Code:
+Only what a tool call carries: your request, your answers, and the names of the
+project and work they are about. The plugin does not send the rest of your
+conversation, and it does not send files.
 
-```
-/plugin marketplace add Code-My-Spec/plugins
-/plugin install codemyspec@codemyspec
-```
+## Signing in
 
-The plugin adds the MCP server `https://codemyspec.com/mcp/harness`.
+The first time Claude uses the connector, your browser opens so you can sign in to
+CodeMySpec. There is no key to paste.
 
-### 3 · First run
+## Things to ask
 
-Open Claude Code in your project's folder and sign in once: run `/mcp`, pick the
-`codemyspec` server, and authenticate in the browser. Then ask your agent for what you
-want built. The tools are what the server lists: `health`, `start_here`, `tool_docs`,
-`run_script`, `ask_manager`, and through `run_script` the project tools.
+- "Use CodeMySpec to start my project. Ask me what I want to build."
+- "What is my CodeMySpec project doing right now?"
+- "I want customers to be able to book an appointment. Hand that to my team."
 
----
+## Building
 
-## Why it's free
+Planning works with this plugin alone. Building also needs the CodeMySpec loop,
+which you install and run yourself. The setup guide is at
+https://codemyspec.com/documentation.
 
-We make money when your app is *running*: hosting, email on your own domain, support chat
-and content publishing. Not when you build it. So the build tool is free, your code is
-yours, and we have every reason to stay out of your way.
+## Help and privacy
 
-## How it works
-
-You say what you want. The team takes each story through the same steps:
-
-1. **Interview**: a product manager asks who the app is for and what they do, then writes the personas, the journeys and the stories
-2. **Specify**: QA writes a failing test for the next acceptance criterion
-3. **Build**: an engineer makes the failing tests pass
-4. **Check**: your project's checks run, and a reviewer reads the change
-5. **Land**: the change is merged and waits for CI
-6. **Demo**: QA walks the journey in a real browser and keeps the screenshots for you to approve
-
-The loop judges your project by running `just run`, `just certify` and `just demo` and
-reading the exit code. Docs: [codemyspec.com/documentation](https://codemyspec.com/documentation).
-
-## Requirements
-
-- macOS (Apple Silicon)
-- Claude Code CLI
-- A Phoenix or Ash project: Elixir 1.18+, Phoenix 1.8+, PostgreSQL
-
-## Managing & updating the loop
-
-`brew services restart codemyspec` to restart; `brew update && brew upgrade codemyspec` to
-update (`brew update` fetches the tap first, or `brew upgrade` will not see the new
-release). Logs at `/opt/homebrew/var/log/codemyspec.log`.
-
-## License
-
-MIT
+- Documentation: https://codemyspec.com/documentation
+- Contact: https://codemyspec.com/pages/about
+- Privacy policy: https://codemyspec.com/privacy
