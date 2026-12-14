@@ -31,5 +31,5 @@
   "mcpServers": "./.mcp.json",
   "name": "codemyspec",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.97.2"
+  "version": "3.97.3"
 }

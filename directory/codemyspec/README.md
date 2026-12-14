@@ -6,8 +6,8 @@ is how you talk to that team from Claude.
 
 ## What this plugin contains
 
-- Five skills, which are plain instructions for Claude: `intake`, `interview`,
-  `project-status`, `run-codemyspec` and `setup`.
+- Six skills, which are plain instructions for Claude: `intake`, `interview`,
+  `project-status`, `run-codemyspec`, `setup` and `start`.
 - One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
 It has no scripts, no hooks and no programs. It installs nothing and runs nothing
