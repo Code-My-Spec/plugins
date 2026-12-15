@@ -13,6 +13,26 @@ is how you talk to that team from Claude.
 It has no scripts, no hooks and no programs. It installs nothing and runs nothing
 on your computer, and it reads no files from it.
 
+## What the server's tools can do
+
+In short, for the five things that matter most:
+
+- **Send:** yes. The tools send your requests, answers and questions to your
+  CodeMySpec team, and file issues. They send no email: `create_mail_draft`
+  writes a draft that a person sends from the app.
+- **Publish:** yes. `commit_files` writes files to your project's GitHub
+  repository, and `deploy` deploys your app to its dev, UAT or production
+  environment.
+- **Delete:** no tool deletes an account, project, repository or issue. Two
+  tools can replace or remove something: `commit_files` replaces a file's
+  content, and `update_project` removes a repository source you leave out.
+- **Pay:** no. No tool pays, charges a card or changes a subscription.
+- **Change access:** no. No tool invites or removes people, changes roles, or
+  reads or sets passwords and keys. `provision_environment` writes an
+  environment's own keys and DNS record again.
+
+Every tool is listed below.
+
 ## What the tools do
 
 Every tool is a call to the CodeMySpec server, for your own project.
