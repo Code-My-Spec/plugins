@@ -1,7 +1,11 @@
 ---
 name: start
-description: Start building an app, website or other software with CodeMySpec, from this chat. Use when the person has just connected CodeMySpec, asks what it can do, or wants something built for themselves or their business and has no project yet - call the start_here tool, then take them from no account to a project and an interview, in the chat.
+description: Start building an app, website or other software with CodeMySpec, from this chat. Use when the person has just connected CodeMySpec's server, asks what it can do, or wants something built for themselves or their business and has no project yet - call the start_here tool, then take them from no account to a project and an interview, in the chat.
 ---
+
+This skill is for when a loop is connected, which `health` says. With no
+loop connected, use the `specify` skill instead: it builds here, in this
+session.
 
 The person wants to start. Everything happens in this chat: they do not need
 the web app, a repository, GitHub or a developer.

@@ -15,6 +15,25 @@ Full story → **[codemyspec.com/developers](https://codemyspec.com/developers)*
 
 ---
 
+## Build it here, with nothing else installed
+
+The plugin builds an app on its own, in the session you are in. Five commands, in order:
+
+| Command | What it does |
+|---|---|
+| `/codemyspec:specify <what you want>` | Writes the specification as journeys: stages a person can check in a browser |
+| `/codemyspec:clarify` | Asks you one round of questions and writes your answers into the journeys |
+| `/codemyspec:plan` | The stack, how the code is divided, what it keeps, every page in its exact words |
+| `/codemyspec:tasks` | An ordered task list, one group per journey, tests first |
+| `/codemyspec:implement` | Builds it; each stage has a browser test written first by a tester that is not the builder |
+
+The specification is executable: every stage becomes a browser test before anything is built.
+With a loop connected, the same journeys are handed to your team instead of being built here.
+
+The shape of these five commands follows [GitHub Spec Kit](https://github.com/github/spec-kit) (MIT).
+
+---
+
 ## Install
 
 Add the MCP server, sign in, then ask your agent for what you want built.

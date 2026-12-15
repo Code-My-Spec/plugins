@@ -10,8 +10,11 @@ is how you talk to that team from Claude.
   `project-status`, `run-codemyspec`, `setup` and `start`.
 - One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
-It has no scripts, no hooks and no programs. It installs nothing and runs nothing
-on your computer, and it reads no files from it.
+It has no scripts, no hooks and no programs, and it installs nothing on your
+computer. It reads one file: when you open Claude Code in a project folder, one
+line in the connector's settings reads `project_id` from that folder's
+`.code_my_spec/config.yml`, so the connector works on that folder's project. It
+reads nothing else.
 
 ## What the server's tools can do
 
@@ -124,9 +127,9 @@ CodeMySpec. There is no key to paste.
 
 ## Building
 
-Planning works with this plugin alone. Building also needs the CodeMySpec loop,
-which you install and run yourself. The setup guide is at
-https://codemyspec.com/documentation.
+Your team works through the CodeMySpec loop, which you install and run
+yourself. This plugin connects your chat to it. The setup guide is at
+https://codemyspec.com/documentation/getting-started.
 
 ## Help and privacy
 

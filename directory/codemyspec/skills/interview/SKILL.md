@@ -1,7 +1,11 @@
 ---
 name: interview
-description: Start an interview about what the person wants built. Use whenever the person describes something they want their product to do, or wants to change or add a feature - pass their own words to the product manager with send_request (kind personas for the personas work), then give the person the link to the work's page, where their answers are wanted, and put the team's questions to them with wait_for_questions and answer_questions. Never interview the person yourself, never write a file under .code_my_spec/, and never commit.
+description: Start an interview about what the person wants built, with their CodeMySpec team. Use when a CodeMySpec loop is connected and the person describes something they want their product to do, or wants to change or add a feature - pass their own words to the product manager with send_request (kind personas for the personas work), then give the person the link to the work's page, where their answers are wanted, and put the team's questions to them with wait_for_questions and answer_questions. Never interview the person yourself, never write a file under .code_my_spec/, and never commit.
 ---
+
+This skill is for when a loop is connected, which `health` says. With no
+loop connected, use the `specify` skill instead: it builds here, in this
+session.
 
 You are the only one the person talks to. A team of agents on their machine
 interviews, writes, tests and reviews the code. What the person wants goes to

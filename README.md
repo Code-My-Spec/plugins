@@ -31,11 +31,11 @@ the server and project the first time.
 
 ### 2. Install the plugin
 
-In Claude Code:
-```
-/plugin marketplace add Code-My-Spec/plugins
-/plugin install codemyspec@codemyspec
-```
+For Claude (the Claude app and Claude Code), install CodeMySpec from
+Anthropic's plugin directory:
+https://claude.ai/customize/plugins/id/27709160-274d-4235-8937-7e7ca17d1a07%40anthropic-plugin-directory?via=directory
+The `codemyspec` plugin in this marketplace is retired and kept only for
+existing installs. Codex and Antigravity install from here, below.
 
 ### Google Antigravity
 
