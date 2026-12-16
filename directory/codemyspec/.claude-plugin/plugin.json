@@ -3,7 +3,7 @@
     "name": "CodeMySpec",
     "url": "https://codemyspec.com"
   },
-  "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team. Its one server, codemyspec.com, has tools that send your requests and answers to your CodeMySpec team, create and change your own projects and issues, and publish: they commit files to your project's GitHub repository and deploy your app. They do not send email, delete projects or repositories, pay, or change who has access",
+  "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team. Its one server, codemyspec.com, has tools that send, publish, delete and change access, within your own CodeMySpec account and projects. Send: your requests, answers and issues go to your CodeMySpec team. Publish: they commit files to your project's GitHub repository, deploy your app and run its tests. Delete: a commit replaces a file's content, and a project update can remove a repository source. Change access: they create your own account and write an environment's keys and DNS record again. They do not pay, send email, delete a project or repository, or invite or remove people",
   "homepage": "https://codemyspec.com",
   "keywords": [
     "spec-driven-development",
@@ -26,5 +26,5 @@
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.99.3"
+  "version": "3.99.4"
 }

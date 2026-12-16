@@ -8,24 +8,31 @@ is done when the tests pass.
 ## What the server's tools can do
 
 This plugin has one server, the CodeMySpec server at
-`https://codemyspec.com/mcp/harness`. Its tools can send and publish. They
-cannot delete, pay or change access. In full:
+`https://codemyspec.com/mcp/harness`. Its tools can send, publish, delete and
+change access, each within your own CodeMySpec account and projects. They
+cannot pay. In full:
 
-- **Send:** yes. The tools send your requests, answers and questions to your
-  CodeMySpec team, and file issues. They send no email: `create_mail_draft`
-  writes a draft that a person sends from the app.
+- **Send:** yes. `send_request`, `answer_questions` and `ask_manager` send your
+  requests, answers and questions to your CodeMySpec team, and `create_issue`
+  files an issue with it. No tool sends email: `create_mail_draft` writes a
+  draft that a person sends from the app.
 - **Publish:** yes. `commit_files` writes files to your project's GitHub
-  repository, and `deploy` deploys your app to its dev, UAT or production
-  environment.
-- **Delete:** no tool deletes an account, project, repository or issue. Two
-  tools can replace or remove something: `commit_files` replaces a file's
-  content, and `update_project` removes a repository source you leave out.
+  repository, `deploy` deploys your app to its dev, UAT or production
+  environment, which can change your live site, and `run_ci` runs your
+  project's tests again.
+- **Delete:** yes, in two places. `commit_files` replaces a file's content in
+  your repository, and `update_project` removes a repository source you leave
+  out of its list. No tool deletes an account, a project, a repository or an
+  issue.
 - **Pay:** no. No tool pays, charges a card or changes a subscription.
-- **Change access:** no. No tool invites or removes people, changes roles, or
-  reads or sets passwords and keys. `provision_environment` writes an
-  environment's own keys and DNS record again.
+- **Change access:** yes, in two places. `provision_environment` sets up one of
+  your environments again and writes that environment's keys and DNS record
+  again, and `create_account` creates a CodeMySpec account that you own. No
+  tool invites or removes people, changes roles, or reads a password or key.
 
-Every tool is listed below, under "What the tools do".
+`deploy`, `update_project` and `provision_environment` work only for a
+project's owner or admin. Every tool is listed below, under "What the tools
+do".
 
 ## Start here
 
@@ -130,8 +137,8 @@ What the tools cannot do:
 - Send email or any other message to people outside your CodeMySpec team.
 - Delete an account, a project, a repository or an issue.
 - Pay, charge a card or change a subscription.
-- Invite or remove people, change roles or change who has access.
-- Set or read passwords, keys or other credentials.
+- Invite or remove people, or change roles.
+- Read passwords, keys or other credentials.
 
 ## What is sent
 
