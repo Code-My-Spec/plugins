@@ -40,21 +40,21 @@ Then run `/codemyspec:clarify`, `/codemyspec:plan`, `/codemyspec:tasks` and
 comes next. The spec, the plan and the tests are written to `.code_my_spec/` in
 your repository, so you can read, change and commit them.
 
+For an app that already exists, run `/codemyspec:reverse-engineer` first. It
+writes down what the app does now as journeys whose tests pass against it, and
+changes none of the app's files.
+
 When you want the work done for you, a CodeMySpec build team (a product
 manager, engineers, reviewers and QA) can take it instead. The same skills hand
 your words to the team once its loop is connected.
 
 ## What this plugin contains
 
-- Skills, which are plain instructions for Claude:
+- Six skills, which are plain instructions for Claude:
   - `specify`, `clarify`, `plan`, `tasks` and `implement`: build from a spec
     you can run, in this session.
-  - `start`, `intake` and `interview`: start a project with your build team and
-    answer its questions.
-  - `project-status`: what your team has landed, what stopped and what waits
-    on you.
-  - `run-codemyspec` and `setup`: how to run CodeMySpec and where its setup
-    guide is.
+  - `reverse-engineer`: write an app that already exists down as journeys
+    whose tests pass against it.
 - One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
 It has no scripts, no hooks and no programs, and it installs nothing on your
@@ -147,8 +147,8 @@ CodeMySpec. You paste no key.
 ## Things to ask
 
 - "/codemyspec:specify a page where customers book an appointment"
-- "Use CodeMySpec to start my project. Ask me what I want to build."
-- "What is my CodeMySpec project doing right now?"
+- "/codemyspec:reverse-engineer this app, so I can see what it does"
+- "/codemyspec:implement and tell me how many stages pass"
 - "I want customers to be able to book an appointment. Hand that to my team."
 
 ## Building

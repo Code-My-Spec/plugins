@@ -1,6 +1,6 @@
 ---
 name: specify
-description: Write what a person wants built as an executable specification - journeys whose stages each become a browser test. Use when no CodeMySpec loop is connected (or there are no CodeMySpec tools) and the person describes an app, a feature or a change they want. First of five steps - specify, clarify, plan, tasks, implement. With a loop connected, use interview instead.
+description: Write what a person wants built as an executable specification - journeys whose stages each become a browser test. Use when no CodeMySpec loop is connected (or there are no CodeMySpec tools) and the person describes an app, a feature or a change they want. First of five steps - specify, clarify, plan, tasks, implement. With a loop connected, it hands the person's words to their team instead.
 argument-hint: "What the person wants built, in their own words"
 ---
 
