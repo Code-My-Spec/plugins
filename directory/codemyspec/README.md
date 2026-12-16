@@ -1,17 +1,43 @@
 # CodeMySpec
 
-CodeMySpec is a software build team for one person: a product manager,
-engineers, reviewers and QA that build your app one story at a time. This plugin
-is how you talk to that team from Claude.
+Build software from a spec you can run. CodeMySpec writes what you want as
+journeys: each one is something a person comes to your app to do, in stages
+that say what they do and see. Every stage becomes a browser test, and the app
+is done when the tests pass.
+
+## Start here
+
+In Claude Code, open your project's folder, new or existing, and run:
+
+```
+/codemyspec:specify A booking page where my customers pick a time and get a confirmation email
+```
+
+Then run `/codemyspec:clarify`, `/codemyspec:plan`, `/codemyspec:tasks` and
+`/codemyspec:implement` in that order. Each one says when it is done and what
+comes next. The spec, the plan and the tests are written to `.code_my_spec/` in
+your repository, so you can read, change and commit them.
+
+When you want the work done for you, a CodeMySpec build team (a product
+manager, engineers, reviewers and QA) can take it instead. The same skills hand
+your words to the team once its loop is connected.
 
 ## What this plugin contains
 
-- Six skills, which are plain instructions for Claude: `intake`, `interview`,
-  `project-status`, `run-codemyspec`, `setup` and `start`.
+- Skills, which are plain instructions for Claude:
+  - `specify`, `clarify`, `plan`, `tasks` and `implement`: build from a spec
+    you can run, in this session.
+  - `start`, `intake` and `interview`: start a project with your build team and
+    answer its questions.
+  - `project-status`: what your team has landed, what stopped and what waits
+    on you.
+  - `run-codemyspec` and `setup`: how to run CodeMySpec and where its setup
+    guide is.
 - One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
-It has no scripts, no hooks and no programs. It installs nothing and runs nothing
-on your computer, and it reads no files from it.
+It has no scripts, no hooks and no programs, and it installs nothing on your
+computer. When you run the build skills, Claude writes the spec, the tests and
+the code into your repository, as it would for any request.
 
 ## What the server's tools can do
 
@@ -114,18 +140,20 @@ conversation, and it does not send files.
 ## Signing in
 
 The first time Claude uses the connector, your browser opens so you can sign in to
-CodeMySpec. There is no key to paste.
+CodeMySpec. You paste no key.
 
 ## Things to ask
 
+- "/codemyspec:specify a page where customers book an appointment"
 - "Use CodeMySpec to start my project. Ask me what I want to build."
 - "What is my CodeMySpec project doing right now?"
 - "I want customers to be able to book an appointment. Hand that to my team."
 
 ## Building
 
-Your team works through the CodeMySpec loop, which you install and run
-yourself. This plugin connects your chat to it. The setup guide is at
+The build skills work with this plugin alone, in Claude Code. A build team works
+through the CodeMySpec loop, which you install and run yourself; this plugin
+connects your chat to it. The setup guide is at
 https://codemyspec.com/documentation/getting-started.
 
 ## Help and privacy

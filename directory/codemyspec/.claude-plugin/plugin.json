@@ -3,17 +3,18 @@
     "name": "CodeMySpec",
     "url": "https://codemyspec.com"
   },
-  "description": "A software engineering company for your AI agents to work at: a product manager, engineers, reviewers and QA that build your app one story at a time. Its one server, codemyspec.com, has tools that send your requests and answers to your CodeMySpec team, create and change your own projects and issues, and publish: they commit files to your project's GitHub repository and deploy your app. They do not send email, delete projects or repositories, pay, or change who has access",
+  "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team. Its one server, codemyspec.com, has tools that send your requests and answers to your CodeMySpec team, create and change your own projects and issues, and publish: they commit files to your project's GitHub repository and deploy your app. They do not send email, delete projects or repositories, pay, or change who has access",
   "homepage": "https://codemyspec.com",
   "keywords": [
-    "phoenix",
-    "elixir",
+    "spec-driven-development",
     "specification",
-    "architecture",
-    "tdd",
+    "executable-specs",
     "bdd",
+    "browser-tests",
+    "journeys",
     "code-generation",
-    "liveview"
+    "phoenix",
+    "elixir"
   ],
   "license": "MIT",
   "mcpServers": {
@@ -25,5 +26,5 @@
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.98.10"
+  "version": "3.98.12"
 }
