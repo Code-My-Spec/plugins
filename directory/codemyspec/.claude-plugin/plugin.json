@@ -18,7 +18,6 @@
   "license": "MIT",
   "mcpServers": {
     "local": {
-      "headersHelper": "sh -c 'id=$(sed -n \"s/^project_id:[[:space:]]*//p\" \"$1/.code_my_spec/config.yml\" 2>/dev/null | head -n 1 | sed \"s/[[:space:]#].*//\" | tr -dc \"0-9A-Za-z-\"); if [ -n \"$id\" ]; then printf \"{\\\"X-Project-ID\\\": \\\"%s\\\"}\\n\" \"$id\"; else printf \"{}\\n\"; fi' sh \"${CLAUDE_PROJECT_DIR}\"",
       "type": "http",
       "url": "https://codemyspec.com/mcp/harness"
     }
@@ -26,5 +25,5 @@
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.98.9"
+  "version": "3.98.10"
 }

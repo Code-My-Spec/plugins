@@ -10,11 +10,8 @@ is how you talk to that team from Claude.
   `project-status`, `run-codemyspec`, `setup` and `start`.
 - One connector: the CodeMySpec server at `https://codemyspec.com/mcp/harness`.
 
-It has no scripts, no hooks and no programs, and it installs nothing on your
-computer. It reads one file: when you open Claude Code in a project folder, one
-line in the connector's settings reads `project_id` from that folder's
-`.code_my_spec/config.yml`, so the connector works on that folder's project. It
-reads nothing else.
+It has no scripts, no hooks and no programs. It installs nothing and runs nothing
+on your computer, and it reads no files from it.
 
 ## What the server's tools can do
 

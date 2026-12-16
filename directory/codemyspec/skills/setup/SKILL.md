@@ -4,8 +4,7 @@ description: Explain what CodeMySpec needs before it can build, and where its se
 ---
 
 This plugin connects the chat to the person's CodeMySpec project. It installs
-nothing on their machine. In a project folder, it works on the project that
-folder's `.code_my_spec/config.yml` names.
+nothing and runs nothing on their machine.
 
 Building needs one more thing: the CodeMySpec loop, a program the person installs
 and runs themselves. The team works through the loop, so it needs to be running
