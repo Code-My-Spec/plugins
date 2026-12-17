@@ -11,8 +11,8 @@ team runs in a loop on your machine, and the loop is open source:
 ## Installation
 
 Add the MCP server, sign in, then ask your agent for what you want built.
-The tools are what the server lists (`health`, `start_here`, `tool_docs`,
-`run_script`, `ask_manager`, and through `run_script` the project tools).
+The tools are what the server lists (`start_here`, `health`, `send_request`,
+`ask_manager` and the project tools, each called by name).
 
 ### 1. Install the loop
 
@@ -77,7 +77,7 @@ from step 1 is required.
 ## Getting Started
 
 Open Claude Code in your project's folder, sign in to the `codemyspec`
-MCP server (https://codemyspec.com/mcp/harness) with `/mcp`, then ask your
+MCP server (https://codemyspec.com/mcp/code) with `/mcp`, then ask your
 agent for what you want built.
 
 The team writes what you agree on into your repository, under

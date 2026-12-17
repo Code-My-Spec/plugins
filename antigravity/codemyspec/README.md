@@ -10,7 +10,7 @@ with specialized AI agents.
 ```
 codemyspec/
 ├── plugin.json        # manifest (schema allows name + description only)
-├── mcp_config.json    # MCP server https://codemyspec.com/mcp/harness
+├── mcp_config.json    # MCP server https://codemyspec.com/mcp/code
 └── rules/codemyspec.md      # AGENTS.md content as an always-available rule
 ```
 
@@ -22,8 +22,8 @@ codemyspec/
   `~/.gemini/antigravity-cli/plugins/`)
 
 Add the MCP server, sign in, then ask your agent for what you want built. The
-tools are what the server lists (`health`, `start_here`, `tool_docs`,
-`run_script`, `ask_manager`, and through `run_script` the project tools).
+tools are what the server lists (`start_here`, `health`, `send_request`,
+`ask_manager` and the project tools, each called by name).
 `brew install code-my-spec/tap/codemyspec` installs the loop (`workflow`) and
 the optional local runner. Then run
 `workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID`,
