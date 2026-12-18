@@ -61,13 +61,13 @@ In Claude Code:
 /plugin install codemyspec@codemyspec
 ```
 
-The plugin adds the MCP server `https://codemyspec.com/mcp/code`.
+The plugin adds the MCP server `https://codemyspec.com/mcp`.
 
 ### 3 · First run
 
 Open Claude Code in your project's folder and sign in once: run `/mcp`, pick the
 `codemyspec` server, and authenticate in the browser. Then ask your agent for what you
-want built. The tools are what the server lists: `start_here`, `health`, `send_request`,
+want built. The tools are what the server lists: `start_software_development`, `health`, `send_request`,
 `ask_manager` and the project tools, each called by name.
 
 ---

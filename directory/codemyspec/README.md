@@ -8,31 +8,21 @@ is done when the tests pass.
 ## What the server's tools can do
 
 This plugin has one server, the CodeMySpec server at
-`https://codemyspec.com/mcp/harness`. Its tools can send, publish, delete and
-change access, each within your own CodeMySpec account and projects. They
-cannot pay. In full:
+`https://codemyspec.com/mcp/harness`. Its tools can send and change access,
+each within your own CodeMySpec account and projects. They cannot publish,
+delete or pay. In full:
 
 - **Send:** yes. `send_request`, `answer_questions` and `ask_manager` send your
-  requests, answers and questions to your CodeMySpec team, and `create_issue`
-  files an issue with it. No tool sends email: `create_mail_draft` writes a
-  draft that a person sends from the app.
-- **Publish:** yes. `commit_files` writes files to your project's GitHub
-  repository, `deploy` deploys your app to its dev, UAT or production
-  environment, which can change your live site, and `run_ci` runs your
-  project's tests again.
-- **Delete:** yes, in two places. `commit_files` replaces a file's content in
-  your repository, and `update_project` removes a repository source you leave
-  out of its list. No tool deletes an account, a project, a repository or an
-  issue.
+  requests, answers and questions to your CodeMySpec team. No tool sends email.
+- **Publish:** no. No tool writes to a repository, deploys an app or posts
+  anything public.
+- **Delete:** no. No tool deletes or replaces anything.
 - **Pay:** no. No tool pays, charges a card or changes a subscription.
-- **Change access:** yes, in two places. `provision_environment` sets up one of
-  your environments again and writes that environment's keys and DNS record
-  again, and `create_account` creates a CodeMySpec account that you own. No
-  tool invites or removes people, changes roles, or reads a password or key.
+- **Change access:** yes, in one place. `create_account` creates a CodeMySpec
+  account that you own. No tool invites or removes people, changes roles, or
+  reads a password or key.
 
-`deploy`, `update_project` and `provision_environment` work only for a
-project's owner or admin. Every tool is listed below, under "What the tools
-do".
+Every tool is listed below, under "What the tools do".
 
 ## Start here
 
@@ -74,66 +64,31 @@ Every tool is a call to the CodeMySpec server, for your own project.
 
 Read only:
 
-- `start_here`: explains what this connection is and who does the work.
-- `health`: says whether a loop is connected for your project.
+- `start_software_development`: explains what this connection is and who does the work.
+- `health`: says whether a team is connected for your project.
+- `list_projects`: lists your CodeMySpec projects.
 - `list_queue`: lists your project's work that is running, waiting, done or stopped.
 - `list_questions` and `wait_for_questions`: read the questions your team has for you.
-- `tool_docs`: describes the project tools that `run_script` can call.
 
-These send or change something in your project:
+These send or change something in your account:
 
 - `send_request`: sends what you asked for, in your own words, to your project's
   product manager. It starts work.
 - `answer_questions`: sends your answers to the team's questions.
 - `ask_manager`: sends a question to your project's manager about work that is
   stopped or stuck, and returns the reply.
-- `run_script`: runs a short script on the CodeMySpec server that calls the
-  project tools listed below. The script runs on the server, limited to those
-  tools: it cannot run anything on your computer.
-
-## What `run_script` can do
-
-`run_script` reaches the tools above and the ones in this list, and no others.
-Each acts only on your own CodeMySpec account and projects, with the rights your
-sign-in has.
-
-Read only:
-
-- `list_projects`, `get_project`, `list_issues`, `get_issue`, `read_files`,
-  `ci_status`, `deploy_status`, `list_mail_conversations` and
-  `read_mail_conversation`: read your projects, issues, the files in your
-  project's repository, CI and deploy results, and your project's mailbox.
-
-Create:
-
 - `create_account` and `create_project`: create a CodeMySpec account or project
   that you own.
-- `create_issue`: files an issue in your project. Your product manager then
-  reviews it.
-- `create_mail_draft`: writes a draft in your project's mailbox. It sends
-  nothing: a person reviews the draft in the app and sends it.
-
-Change:
-
 - `set_active_project`: chooses which project this chat works in.
-- `update_project`: changes your project's settings, such as its name, domain
-  and repositories. A repository source you leave out of the list is removed
-  from the project. Owner or admin only.
-- `pull_in`: marks one story, journey, issue or task as ready for your team to
-  build, or sets it aside again.
 
-Publish:
-
-- `commit_files`: writes files to your project's repository on GitHub. Each
-  file's content replaces what was at that path.
-- `deploy`: deploys a commit of your app to its dev, UAT or production
-  environment, which can change your live site. Owner or admin only.
-- `provision_environment`: sets up one of your project's environments again,
-  including its keys and DNS record.
-- `run_ci`: runs your project's tests again for a commit.
+Each tool acts only on your own CodeMySpec account and projects, with the rights
+your sign-in has.
 
 What the tools cannot do:
 
+- Run code or a script.
+- Read or write files, in your repository or anywhere else.
+- Deploy an app.
 - Send email or any other message to people outside your CodeMySpec team.
 - Delete an account, a project, a repository or an issue.
 - Pay, charge a card or change a subscription.

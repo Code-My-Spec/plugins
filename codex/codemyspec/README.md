@@ -17,7 +17,7 @@ codemyspec/
 - The MCP server in `.mcp.json` is named `plugin_codemyspec_local` so
   Codex's `mcp__<server>__<tool>` naming yields
   `mcp__plugin_codemyspec_local__*`.
-- The server is the CodeMySpec server's own `/mcp/code`, over HTTP. Codex
+- The server is the CodeMySpec server's own `/mcp`, over HTTP. Codex
   signs in with OAuth: run `codex mcp login plugin_codemyspec_local` once.
   The plugin sends no identity of its own.
 
