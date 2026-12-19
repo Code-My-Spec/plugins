@@ -1,0 +1,5 @@
+{
+  "name": "foreman",
+  "version": "0.1.0",
+  "description": "Foreman is a board that shows a factory's line and tools that let Claude Code run it.\nStart it by typing `foreman` in a folder that holds a factory."
+}
