@@ -12,8 +12,8 @@ This plugin has one server, the CodeMySpec server at
 each within your own CodeMySpec account and projects. They cannot publish,
 delete or pay. In full:
 
-- **Send:** yes. `send_request`, `answer_questions` and `ask_manager` send your
-  requests, answers and questions to your CodeMySpec team. No tool sends email.
+- **Send:** yes. `send_request`, `answer_questions`, `hand_in` and `ask_manager` send your
+  requests, answers, finished interviews and questions to your CodeMySpec team. No tool sends email.
 - **Publish:** no. No tool writes to a repository, deploys an app or posts
   anything public.
 - **Delete:** no. No tool deletes or replaces anything.
@@ -69,9 +69,11 @@ Read only:
 - `list_projects`: lists your CodeMySpec projects.
 - `list_queue`: lists your project's work that is running, waiting, done or stopped.
 - `list_questions` and `wait_for_questions`: read the questions your team has for you.
+- `wait_for_work`: reads the work your team has waiting for Claude to do with you, such as the interview.
 
 These send or change something in your account:
 
+- `hand_in`: tells your team that Claude finished its step on a work, or is stuck.
 - `send_request`: sends what you asked for, in your own words, to your project's
   product manager. It starts work.
 - `answer_questions`: sends your answers to the team's questions.

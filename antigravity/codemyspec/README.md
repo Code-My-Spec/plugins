@@ -23,7 +23,7 @@ codemyspec/
 
 Add the MCP server, sign in, then ask your agent for what you want built. The
 tools are what the server lists (`start_software_development`, `health`, `send_request`,
-`ask_manager` and the project tools, each called by name).
+`wait_for_work`, `hand_in`, `ask_manager` and the project tools, each called by name).
 `brew install code-my-spec/tap/codemyspec` installs the loop (`workflow`) and
 the optional local runner. Then run
 `workflow init --server https://codemyspec.com --project YOUR-PROJECT-ID`,

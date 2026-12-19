@@ -12,18 +12,18 @@
     {
       "name": "market-my-spec",
       "source": "./plugins/market-my-spec",
-      "description": "Use Claude Code as your marketing strategist \u2014 guided 8-step strategy flow with persona research agents. Industry-agnostic (software, consulting, trades, services)."
-    },
-    {
-      "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team",
-      "name": "codemyspec",
-      "source": "./plugins/codemyspec",
-      "version": "3.103.1"
+      "description": "Use Claude Code as your marketing strategist — guided 8-step strategy flow with persona research agents. Industry-agnostic (software, consulting, trades, services)."
     },
     {
       "name": "foreman",
       "source": "./plugins/foreman",
       "description": "A board that shows your factory's line, and tools that let Claude Code run it. Install with `brew install code-my-spec/tap/foreman`, then type `foreman` in a folder that holds a factory."
+    },
+    {
+      "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team",
+      "name": "codemyspec",
+      "source": "./plugins/codemyspec",
+      "version": "3.104.3"
     }
   ]
 }

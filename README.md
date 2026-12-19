@@ -1,6 +1,6 @@
 # CodeMySpec — Claude Code Plugin Marketplace
 
-CodeMySpec is like owning your own software company.
+CodeMySpec is a spec-driven software factory. It is like owning your own software company.
 
 This marketplace ships one plugin, `codemyspec`. It connects your chat to
 a team that builds your app: a product manager interviews you, and

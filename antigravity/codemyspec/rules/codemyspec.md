@@ -14,7 +14,7 @@ You are working inside a project managed by CodeMySpec. This file tells you wher
 
 ## Tools
 
-The CodeMySpec MCP server lists each of its tools by name: `start_software_development`, `health`, `send_request`, `ask_manager` and the project tools. Call each one directly.
+The CodeMySpec MCP server lists each of its tools by name: `start_software_development`, `health`, `send_request`, `wait_for_work`, `hand_in`, `ask_manager` and the project tools. Call each one directly.
 
 ## How to use
 

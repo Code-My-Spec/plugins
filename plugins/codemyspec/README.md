@@ -2,7 +2,7 @@
 
 **A software engineering company for your AI agents to work at.**
 
-A product manager interviews you about what you want. Engineers, reviewers and QA build it,
+Your own agent interviews you about what you want and hands it to the team. Engineers, reviewers and QA build it,
 check it and land it, one story at a time. The team runs in a loop on your machine and
 drives the Claude Code you already have. **Free forever.**
 
@@ -68,7 +68,7 @@ The plugin adds the MCP server `https://codemyspec.com/mcp`.
 Open Claude Code in your project's folder and sign in once: run `/mcp`, pick the
 `codemyspec` server, and authenticate in the browser. Then ask your agent for what you
 want built. The tools are what the server lists: `start_software_development`, `health`, `send_request`,
-`ask_manager` and the project tools, each called by name.
+`wait_for_work`, `hand_in`, `ask_manager` and the project tools, each called by name.
 
 ---
 
