@@ -45,7 +45,7 @@ Taken from the engine's source (`src/lib.rs`, `harness/src/main.rs`). If this fi
     ]}
   ],
   "hold": {"worker": "person", "run": "fix"},
-  "hooks": {"perform": ["python3", "step.py"], "check": [], "parts": []},
+  "hooks": {"perform": ["python3", "step.py"], "check": []},
   "events": []
 }
 ```
@@ -56,19 +56,19 @@ Taken from the engine's source (`src/lib.rs`, `harness/src/main.rs`). If this fi
 
 **Line**: `name`; `count` (how many of this line there are, each carrying one work: the throughput; 0 or left out is no limit); `stations`. A work holds its place on the line until it leaves the line, also while it waits on a person or an outside system. To let the line go on instead, end it there, put a stock after it, and let another line take from that.
 
-**Station**: `name`; `worker`; `buffer` (left out: takes what its worker has free; `"all"`: takes everything waiting, and it is one run; a number: takes that many whether or not its worker is free).
+**Station**: `name`; `worker`.
 
 **Worker**: `name`; `person` (true or false, a label for whoever reads the config).
 
 **Step**: `name`; `actor` (any word: the engine does not read it, your step runner does); `on` (verdict to the step it goes back to, in the same workflow); `limit` (how many times it may be worked in one visit, 0 for no limit; past it the workflow ends `stuck`); `timeout` (seconds the command may run, 0 for none); `retries` (how many more times a command that ends in `error` is run); `model` (any word, for your step runner).
 
-**Operation** (in a routing): `at` (a station); `run` (the workflow there; left out, the traveler is finished on arrival); `on` (outcome to station: where the work goes when the workflow ends with that verdict); `demands` (evidence that must exist before the traveler is taken on: `{"own": "name"}`, `{"parts": "name"}`, or `{"kit": "name"}`: that evidence on every traveler this one needs first); `produces` (evidence names that must exist before the operation counts as done).
+**Operation** (in a routing): `at` (a station); `run` (the workflow there; left out, the traveler is finished on arrival); `on` (outcome to station: where the work goes when the workflow ends with that verdict); `kit` (a piece of evidence, such as `landed`: the work is not taken on here until every work it needs has it); `produces` (evidence names that must exist before the operation counts as done).
 
-**A full kit**: when some works cannot be started before others have finished, record evidence named `needs` on the traveler, its `pointer` the others' keys with commas between, and put `"demands": [{"kit": "landed"}]` on the stock they are taken from (`landed` being whatever evidence your last step leaves). Give the traveler a stock to rest in before that one.
+**A kit**: what a work cannot be started without. Record evidence named `needs` on the traveler, its `pointer` the other travelers' keys with commas between, and put `"kit": "landed"` on the operation that starts it (`landed` being whatever evidence your last step leaves). Until its kit is full it stays in stock and the next one is taken. One that is not in the factory is missing.
 
 **Hold**: `worker` and `run`. `done` at hold sends the traveler back where it came from.
 
-**Hooks**: each is a command as a list of words. `perform`, `check` and `parts` must all be there: write `[]` for one you do not use, or the engine refuses the file with "missing field". `perform` does a step. `check` judges what `perform` left: any verdict but `done` overrules the step's. `parts` lists what a workpiece is made of. `message` handles a message to a worker.
+**Hooks**: each is a command as a list of words. `perform` does a step. `check` judges what `perform` left: any verdict but `done` overrules the step's. `message` handles a message to a worker. Only `perform` is needed.
 
 **Events**: URLs. Every change to a traveler is posted to each.
 
