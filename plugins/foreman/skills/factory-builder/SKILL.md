@@ -50,7 +50,9 @@ Write a table in `process.md` before any JSON: station, step, who, how it is che
 - **Every loop has an end.** Give a step that can be sent back a `limit`, or count rounds in the step runner. Past the end, the work goes to hold for a person.
 - **A person decides at least once**, with something to look at: the spec before the build, the demo after it.
 - **Steps are small.** One command or one prompt each. If a step's prompt has "and then", split it.
-- **One station per worker's job, not per step.** Steps that run back to back with nobody waiting belong in one workflow at one station. Start a new station where work waits: for a person, for capacity, or for another system.
+- **One station per worker's job, not per step.** Steps that run back to back with nobody waiting belong in one workflow at one station.
+- **Put a stock where work waits.** For a person, for capacity, or for another system: end the line there, name a stock, and let the next line take from it. Something that must come first is put first in the stock.
+- **How many lines is how much gets done at once.** Set each line's `count` with the person. Ask what one of these costs them to have running.
 - **Checks run before anything is shared.** Run CI on the work's own branch and merge after it passes, or a failure leaves broken work on the main branch.
 - **A person's note must reach the next agent.** Whatever was last said about the work (a rejection, a failed check, the note that cleared a hold) goes into the prompt of every step that runs after it.
 - **Old tests can be wrong.** A new feature can break an earlier one's tests honestly. The builder may not touch tests, so say who may: the tester, on a person's word.
