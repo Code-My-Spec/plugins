@@ -1,6 +1,6 @@
 ---
 name: specify
-description: Write what a person wants built as an executable specification - journeys whose stages each become a browser test. Use when no CodeMySpec loop is connected (or there are no CodeMySpec tools) and the person describes an app, a feature or a change they want. First of five steps - specify, clarify, plan, tasks, implement. With a loop connected, it files the request with their team instead.
+description: Write what a person wants built as an executable specification - journeys whose stages each become a browser test. Use when the person describes an app, a feature or a change they want. First of five steps - specify, clarify, plan, tasks, implement.
 argument-hint: "What the person wants built"
 ---
 
@@ -15,10 +15,6 @@ later whether it does. This one can be run: it is written as **journeys**,
 each a thing a person comes to do, in stages that say what the person does
 and sees. Each stage becomes a browser test, and the app is built when the
 tests pass.
-
-If you have a `health` tool and it says a build team is connected, file what
-the person wants with `file_build_request` and stop: their team builds it.
-Otherwise:
 
 1. Add what the person asked for to `.code_my_spec/request.md`.
 2. Write the journeys to `.code_my_spec/journeys/<slug>.yml`, in the shape in

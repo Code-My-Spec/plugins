@@ -23,7 +23,7 @@
       "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or hand the work to your CodeMySpec build team",
       "name": "codemyspec",
       "source": "./plugins/codemyspec",
-      "version": "3.130.1"
+      "version": "3.130.2"
     }
   ]
 }
