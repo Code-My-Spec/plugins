@@ -3,7 +3,7 @@
     "name": "CodeMySpec",
     "url": "https://codemyspec.com"
   },
-  "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement. Skills only: no server and no tools",
+  "description": "Build software from a spec you can run: journeys where every stage is a browser test, and the app is done when the tests pass. Start with /codemyspec:specify, then clarify, plan, tasks and implement, or file the work with your CodeMySpec build team. Its one server, codemyspec.com, has tools that send, publish and change access in your own CodeMySpec account. Send: your build requests, answers and questions go to your build team, which then writes code and lands it in your project's repository. Publish: creating a project creates a private GitHub repository with a starter app. Change access: they can create a CodeMySpec account that you own",
   "homepage": "https://codemyspec.com",
   "keywords": [
     "spec-driven-development",
@@ -17,8 +17,14 @@
     "elixir"
   ],
   "license": "MIT",
+  "mcpServers": {
+    "local": {
+      "type": "http",
+      "url": "https://codemyspec.com/mcp/harness"
+    }
+  },
   "name": "codemyspec",
   "privacyPolicyUrl": "https://codemyspec.com/privacy",
   "repository": "https://github.com/Code-My-Spec/plugins",
-  "version": "3.130.2"
+  "version": "3.134.6"
 }
