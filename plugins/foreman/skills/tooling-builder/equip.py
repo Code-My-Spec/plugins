@@ -52,6 +52,8 @@ def snapshot(tooling, work):
     seen = {}
     for path in work.rglob("*"):
         name = path.relative_to(work).as_posix()
+        if "__pycache__" in path.parts:  # Python writes these whenever a worker runs the tests
+            continue
         if path.is_file() and not name.startswith(".git/") and any(fnmatch.fnmatch(name, p) for p in keep_out):
             seen[name] = hashlib.sha1(path.read_bytes()).hexdigest()
     return seen
