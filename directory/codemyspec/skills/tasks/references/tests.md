@@ -1,7 +1,7 @@
 # Writing the browser tests
 
 Each stage's `done_when` is what one test proves: do what it says the person
-does, and assert what it says they see, in its exact words.
+does, and assert what it says they see, word for word.
 
 - Find things the way a person does: by role, by label, by the words on the
   page.

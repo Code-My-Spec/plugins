@@ -8,19 +8,21 @@ is done when the tests pass.
 ## What the server's tools can do
 
 This plugin has one server, the CodeMySpec server at
-`https://codemyspec.com/mcp/harness`. Its tools can send and change access,
-each within your own CodeMySpec account and projects. They cannot publish,
+`https://codemyspec.com/mcp/harness`. Its tools can send, publish and change
+access, each within your own CodeMySpec account and projects. They cannot
 delete or pay. In full:
 
-- **Send:** yes. `send_request`, `answer_questions`, `hand_in` and `ask_manager` send your
-  requests, answers, finished interviews and questions to your CodeMySpec team. No tool sends email.
-- **Publish:** no. No tool writes to a repository, deploys an app or posts
-  anything public.
+- **Send:** yes. `file_build_request`, `answer_questions` and `ask_manager`
+  send your requests, answers and questions to your CodeMySpec build team. No
+  tool sends email.
+- **Publish:** yes, in one place. `create_project` creates a private GitHub
+  repository for the project's code, held by CodeMySpec, with a starter app
+  and a test workflow. No tool writes to a repository after that, deploys an
+  app or posts anything public.
 - **Delete:** no. No tool deletes or replaces anything.
 - **Pay:** no. No tool pays, charges a card or changes a subscription.
 - **Change access:** yes, in one place. `create_account` creates a CodeMySpec
-  account that you own. No tool invites or removes people, changes roles, or
-  reads a password or key.
+  account that you own. No tool invites or removes people or changes roles.
 
 Every tool is listed below, under "What the tools do".
 
@@ -42,8 +44,8 @@ writes down what the app does now as journeys whose tests pass against it, and
 changes none of the app's files.
 
 When you want the work done for you, a CodeMySpec build team (a product
-manager, engineers, reviewers and QA) can take it instead. The same skills hand
-your words to the team once its loop is connected.
+manager, engineers, reviewers and QA) can take it instead. The `specify` skill
+files your request with the team once its loop is connected.
 
 ## What this plugin contains
 
@@ -60,28 +62,32 @@ the code into your repository, as it would for any request.
 
 ## What the tools do
 
-Every tool is a call to the CodeMySpec server, for your own project.
+Every tool is a call to the CodeMySpec server, for your own project. There are
+eleven.
 
 Read only:
 
-- `start_software_development`: explains what this connection is and who does the work.
-- `health`: says whether a team is connected for your project.
+- `health`: reports where your project stands: which project is active, its
+  repository's address, whether its build team is connected, and whether the
+  team has questions waiting.
 - `list_projects`: lists your CodeMySpec projects.
 - `list_queue`: lists your project's work that is running, waiting, done or stopped.
 - `list_questions` and `wait_for_questions`: read the questions your team has for you.
-- `wait_for_work`: reads the work your team has waiting for Claude to do with you, such as the interview.
 
 These send or change something in your account:
 
-- `hand_in`: tells your team that Claude finished its step on a work, or is stuck.
-- `send_request`: sends what you asked for, in your own words, to your project's
-  product manager. It starts work.
-- `answer_questions`: sends your answers to the team's questions.
+- `file_build_request`: files a request with your project's build team to
+  build, change or fix something. It starts work.
+- `answer_questions`: records your answers to the team's questions.
 - `ask_manager`: sends a question to your project's manager about work that is
   stopped or stuck, and returns the reply.
-- `create_account` and `create_project`: create a CodeMySpec account or project
-  that you own.
+- `create_account`: creates a CodeMySpec account that you own.
+- `create_project`: creates a project in your account, and a private GitHub
+  repository for its code.
 - `set_active_project`: chooses which project this chat works in.
+
+The server also offers one prompt, `start`, which puts "Use CodeMySpec to start
+my project. Ask me what I want to build." into the chat.
 
 Each tool acts only on your own CodeMySpec account and projects, with the rights
 your sign-in has.
@@ -95,7 +101,6 @@ What the tools cannot do:
 - Delete an account, a project, a repository or an issue.
 - Pay, charge a card or change a subscription.
 - Invite or remove people, or change roles.
-- Read passwords, keys or other credentials.
 
 ## What is sent
 
@@ -106,7 +111,7 @@ conversation, and it does not send files.
 ## Signing in
 
 The first time Claude uses the connector, your browser opens so you can sign in to
-CodeMySpec. You paste no key.
+CodeMySpec.
 
 ## Things to ask
 

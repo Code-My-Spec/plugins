@@ -9,7 +9,7 @@ drives the Claude Code you already have. **Free forever.**
 - **Your model.** It drives the Claude Code you already run. Bring your own keys. We never proxy, meter, or mark up your requests.
 - **Your code.** A standard app in your own git repository. It compiles, tests, and ships without us.
 - **Your say.** You answer the team's questions at the start and approve what it built at the end.
-- **Open source.** The loop is [Code-My-Spec/workflow](https://github.com/Code-My-Spec/workflow), Apache-2.0.
+- **Open source.** The loop is [Code-My-Spec/codemyspec-harness](https://github.com/Code-My-Spec/codemyspec-harness), Apache-2.0. It runs on the [Code-My-Spec/factory](https://github.com/Code-My-Spec/factory) engine, with [Code-My-Spec/linehand](https://github.com/Code-My-Spec/linehand) as its agent runner. The hosting plugin is not part of the open source.
 
 Full story → **[codemyspec.com/developers](https://codemyspec.com/developers)**
 

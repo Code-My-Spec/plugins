@@ -5,8 +5,11 @@ CodeMySpec is a spec-driven software factory. It is like owning your own softwar
 This marketplace ships one plugin, `codemyspec`. It connects your chat to
 a team that builds your app: a product manager interviews you, and
 engineers, reviewers and QA build, check and land one story at a time. The
-team runs in a loop on your machine, and the loop is open source:
-[Code-My-Spec/workflow](https://github.com/Code-My-Spec/workflow).
+team runs in a loop on your machine. The loop is open source:
+[Code-My-Spec/codemyspec-harness](https://github.com/Code-My-Spec/codemyspec-harness), Apache-2.0.
+It runs on the [Code-My-Spec/factory](https://github.com/Code-My-Spec/factory)
+engine, with [Code-My-Spec/linehand](https://github.com/Code-My-Spec/linehand)
+as its agent runner. The hosting plugin is not part of the open source.
 
 ## Installation
 
@@ -93,4 +96,4 @@ at [codemyspec.com/documentation](https://codemyspec.com/documentation).
 
 ## License
 
-MIT
+MIT. See [LICENSE](LICENSE).
